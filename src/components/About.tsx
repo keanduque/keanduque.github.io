@@ -1,6 +1,8 @@
+import KenJourney from "./KenJourney";
+
 export default function About() {
   return (
-    <section id="about" className="py-20 bg-slate-900">
+    <section id="about" className="pt-20 bg-slate-900">
       <div className="container mx-auto px-6 max-w-6xl">
         <h2 className="text-4xl md:text-5xl font-bold text-white text-center mb-4">
           About Me
@@ -8,7 +10,7 @@ export default function About() {
 
         <div className="h-1 w-24 bg-gradient-to-r from-orange-400 to-cyan-400 mx-auto rounded-full mb-8" />
 
-        <div className="grid md:grid-cols-2 gap-12 items-center mb-12">
+        <div className="grid md:grid-cols-2 gap-12 items-center mb-16">
           {/* About Me */}
           <div className="space-y-5 text-lg text-slate-300 leading-relaxed">
             <p>
@@ -23,9 +25,6 @@ export default function About() {
               </span>{" "}
               in web development, e-commerce and enterprise software, I enjoy
               creating responsive, accessible and user-friendly applications.
-              I'm particularly interested in the connection between design and
-              development, where a good user experience meets clean,
-              maintainable code.
             </p>
 
             <p>
@@ -59,24 +58,27 @@ export default function About() {
             />
           </div>
         </div>
-
-        {/* How I Work */}
-        <div className="rounded-2xl border border-orange-500/30 bg-slate-800 p-8">
-          <h3 className="text-2xl font-bold text-white mb-4">How I Work</h3>
-
-          <p className="text-slate-300 leading-relaxed mb-4">
-            I believe good software starts with understanding the problem, not
-            just writing code. I enjoy working with people, sharing ideas and
-            finding practical solutions together.
-          </p>
-
-          <p className="text-slate-300 leading-relaxed">
-            I care about clean code, accessibility and the small details that
-            make an application easier to use. I'm always curious about new
-            technologies and enjoy learning through hands-on projects.
-          </p>
-        </div>
       </div>
+
+      {/* Full-width interactive journey */}
+
+      {/* How I Work */}
+      {/* <div className="rounded-2xl border border-orange-500/30 bg-slate-800 p-8">
+        <h3 className="text-2xl font-bold text-white mb-4">How I Work</h3>
+
+        <p className="text-slate-300 leading-relaxed mb-4">
+          I believe good software starts with understanding the problem, not
+          just writing code. I enjoy working with people, sharing ideas and
+          finding practical solutions together.
+        </p>
+
+        <p className="text-slate-300 leading-relaxed">
+          I care about clean code, accessibility and the small details that make
+          an application easier to use. I'm always curious about new
+          technologies and enjoy learning through hands-on projects.
+        </p>
+      </div> */}
+      <KenJourney />
     </section>
   );
 }

@@ -1,0 +1,443 @@
+/* 1. CONFIGURATION & SECTION */
+
+.kj-section {
+  --kj-nav: 80px;
+  --kj-background: #0f172a;
+  --kj-accent: #fb923c;
+
+  /* Appearance settings */
+  --kj-overlay-opacity: 0.08;
+  --kj-ground: 7%;
+  --kj-character-size: 32cqh;
+  --kj-shadow-opacity: 0.35;
+  --kj-shadow-blur: 2px;
+  --kj-tree-ground: 9%;
+  --kj-tree-size: 48%;
+  position: relative;
+  width: 100%;
+  overflow-anchor: none;
+  height: 620vh;
+  height: 620svh;
+  background: var(--kj-background);
+
+  /* Cloud configuration */
+  --kj-cloud-size: 30cqh;
+  --kj-cloud-opacity: 0.94;
+  --kj-cloud-speed: 28s;
+  --kj-cloud-drift: 65%;
+}
+
+/* 2. STICKY CONTAINER & SCENE */
+
+.kj-sticky {
+  position: sticky;
+  overflow-anchor: none;
+  top: var(--kj-nav);
+  display: flex;
+  flex-direction: column;
+  height: calc(100svh - var(--kj-nav));
+  background: var(--kj-background);
+}
+
+.kj-scene {
+  --kj-actor-x: 15%;
+  position: relative;
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  overflow: hidden;
+  isolation: isolate;
+  container-type: size;
+  background: var(--kj-background);
+}
+
+/* Dark overlay to complement the portfolio theme */
+
+.kj-scene::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: rgba(15, 23, 42, var(--kj-overlay-opacity));
+}
+/* 3. WORLD & COUNTRY BACKGROUNDS */
+
+.kj-world {
+  --kj-tile-width: max(100cqw, 300cqh);
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  display: flex;
+  gap: 0;
+  width: max-content;
+  height: 100%;
+  overflow: visible;
+  will-change: transform;
+}
+
+.kj-country {
+  position: relative;
+  flex: 0 0 auto;
+  width: var(--kj-tile-width);
+  height: 100%;
+  overflow: visible;
+  padding: 0;
+  margin: 0;
+  border: 0;
+}
+
+.kj-country + .kj-country {
+  margin-left: calc(var(--kj-tile-width) * -0.18);
+}
+
+.kj-landscape {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: fill;
+  padding: 0;
+  margin: 0;
+  border: 0;
+}
+.kj-country + .kj-country .kj-landscape {
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 18%);
+  mask-image: linear-gradient(to right, transparent 0%, #000 18%);
+}
+
+.kj-world,
+.kj-ken,
+.kj-ken-shadow {
+  transition: none !important;
+}
+
+/* 4. ANIMATED CLOUDS */
+
+.kj-cloud-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.kj-cloud {
+  position: absolute;
+  display: block;
+  width: var(--kj-cloud-size);
+  height: auto;
+  max-width: none;
+  opacity: var(--kj-cloud-opacity);
+  pointer-events: none;
+  user-select: none;
+  will-change: transform;
+  animation: kj-drift var(--kj-cloud-speed) ease-in-out infinite alternate;
+}
+
+@keyframes kj-drift {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+
+  to {
+    transform: translate3d(var(--kj-cloud-drift), 0, 0);
+  }
+}
+/* 5. ANIMATED TREES */
+
+.kj-tree-group {
+  position: absolute;
+  z-index: 2;
+  bottom: var(--kj-tree-ground);
+  height: var(--kj-tree-size);
+  aspect-ratio: 0.85;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.kj-tree {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: contain;
+  object-position: center bottom;
+  transform-origin: 50% 100%;
+  animation: kj-sway 4s ease-in-out infinite alternate;
+}
+
+@keyframes kj-sway {
+  from {
+    transform: rotate(-1.5deg);
+  }
+
+  to {
+    transform: rotate(1.5deg);
+  }
+}
+
+/* 6. FALLING PETALS & LEAVES */
+
+.kj-petal {
+  position: absolute;
+  width: 9px;
+  height: 5px;
+  border-radius: 90% 15% 90% 15%;
+  background: #ff9eb9;
+  opacity: 0;
+  pointer-events: none;
+  animation: kj-canopy-fall 7s linear infinite;
+}
+
+.kj-leaf {
+  background: #a5c83c;
+}
+
+@keyframes kj-canopy-fall {
+  0% {
+    transform: translate(0, 0) rotate(0);
+    opacity: 0;
+  }
+
+  12% {
+    opacity: 1;
+  }
+
+  45% {
+    transform: translate(18px, 12cqh) rotate(140deg);
+  }
+
+  78% {
+    opacity: 0.85;
+  }
+
+  100% {
+    transform: translate(35px, 30cqh) rotate(300deg);
+    opacity: 0;
+  }
+}
+
+/* 7. KEN CHARACTER */
+
+.kj-ken {
+  position: absolute;
+  z-index: 4;
+  left: var(--kj-actor-x);
+  will-change: left, transform;
+  bottom: var(--kj-ground);
+  height: clamp(110px, var(--kj-character-size), 245px);
+  aspect-ratio: 128 / 240;
+  background-size: 800% 100%;
+  background-repeat: no-repeat;
+  background-position: 0 0;
+  transform: translateX(-50%);
+  pointer-events: none;
+
+  /* Subtle character outline for visibility */
+  filter: drop-shadow(1px 0 0 #fff4dc) drop-shadow(-1px 0 0 #fff4dc)
+    drop-shadow(0 -1px 0 #fff4dc);
+}
+
+/* 8. CHARACTER GROUND SHADOW */
+
+.kj-ken-shadow {
+  position: absolute;
+  z-index: 3;
+  left: var(--kj-actor-x);
+  bottom: calc(var(--kj-ground) - 2px);
+  width: clamp(30px, 7cqh, 55px);
+  height: clamp(4px, 1cqh, 8px);
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: #0f172a;
+  opacity: var(--kj-shadow-opacity);
+  filter: blur(var(--kj-shadow-blur));
+  pointer-events: none;
+}
+
+/* 9. COUNTRY LABEL & SCROLL HINT */
+
+.kj-label,
+.kj-hint {
+  position: absolute;
+  z-index: 5;
+  padding: 8px 14px;
+  color: #ffffff;
+  background: #0f172ae8;
+  border: 1px solid #fbbf24;
+  border-radius: 12px;
+}
+
+.kj-label {
+  top: 16px;
+  left: 16px;
+}
+
+.kj-label small {
+  display: block;
+  color: var(--kj-accent);
+}
+
+.kj-label span {
+  display: block;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.kj-hint {
+  right: 12px;
+  bottom: 8px;
+  font-size: 12px;
+}
+
+/* 10. JOURNEY NARRATION */
+
+.kj-narration {
+  flex: 0 0 210px;
+  box-sizing: border-box;
+  overflow-y: auto;
+  overflow-anchor: none;
+  padding: 24px clamp(20px, 8vw, 120px);
+  background: var(--kj-background);
+  border-top: 1px solid rgba(251, 146, 60, 0.2);
+}
+
+.kj-narration-content {
+  max-width: 1000px;
+  margin: 0 auto;
+  animation: kj-narration-in 0.45s ease-out;
+}
+
+.kj-narration-eyebrow {
+  color: var(--kj-accent);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 2px;
+}
+
+.kj-narration h3 {
+  margin: 8px 0;
+  color: #f8fafc;
+  font-size: clamp(20px, 2vw, 30px);
+  font-weight: 700;
+}
+
+.kj-narration p {
+  max-width: 850px;
+  color: #cbd5e1;
+  font-size: clamp(14px, 1.2vw, 17px);
+  line-height: 1.7;
+}
+
+@keyframes kj-narration-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 11. JOURNEY PROGRESS INDICATOR */
+
+.kj-progress {
+  display: flex;
+  gap: 6px;
+  max-width: 1000px;
+  margin: 20px auto 0;
+}
+
+.kj-progress > div {
+  flex: 1;
+  height: 3px;
+  border-radius: 10px;
+  background: #334155;
+  transition: background 0.4s ease;
+}
+
+.kj-progress > div.active {
+  background: var(--kj-accent);
+}
+
+/* 12. ANIMATION PERFORMANCE */
+
+/* Pause environmental animations outside the viewport */
+
+.kj-scene:not(.kj-active) .kj-cloud,
+.kj-scene:not(.kj-active) .kj-tree,
+.kj-scene:not(.kj-active) .kj-petal {
+  animation-play-state: paused;
+}
+
+/* 13. RESPONSIVE DESIGN */
+
+@media (max-width: 640px) {
+  .kj-section {
+    --kj-nav: 72px;
+    --kj-character-size: 30cqh;
+
+    height: 650vh;
+    height: 650svh;
+
+    --kj-cloud-size: 20cqh;
+    --kj-cloud-drift: 40%;
+  }
+
+  .kj-label {
+    top: 12px;
+    left: 12px;
+    padding: 6px 10px;
+  }
+
+  .kj-label span {
+    font-size: 1.1rem;
+  }
+
+  .kj-hint {
+    font-size: 10px;
+    padding: 5px 8px;
+  }
+
+  .kj-narration {
+    flex-basis: 240px;
+    padding: 16px 20px;
+  }
+
+  .kj-narration p {
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  .kj-progress {
+    margin-top: 14px;
+  }
+}
+
+/* 14. ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+  .kj-cloud,
+  .kj-tree,
+  .kj-petal,
+  .kj-narration-content {
+    animation: none;
+  }
+
+  .kj-petal {
+    display: none;
+  }
+
+  .kj-progress > div {
+    transition: none;
+  }
+}
