@@ -18,11 +18,13 @@ export default function Header() {
             {/* <Code2 className="text-orange-400" size={28} />
             <span>Kean Duque</span> */}
             <div className="text-2xl font-bold text-white">
-              <img
-                src="/keanduque-logo2.png"
-                alt="Keanduque Logo"
-                className="h-10 w-auto"
-              />
+              <a href="/" className="flex items-center gap-2">
+                <img
+                  src="/keanduque-logo2.png"
+                  alt="Keanduque Logo"
+                  className="h-10 w-auto"
+                />
+              </a>
             </div>
           </div>
 

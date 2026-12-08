@@ -1,17 +1,32 @@
-import { Github, Linkedin, Mail, MapPin, Phone } from "lucide-react";
+import {
+  Github,
+  Linkedin,
+  Mail,
+  MapPin,
+  Phone,
+  ShieldCheck,
+} from "lucide-react";
 
 export default function Contact() {
   return (
     <section
       id="contact"
-      className="py-20 bg-slate-800 bg-no-repeat bg-bottom"
+      className="relative py-20 bg-slate-900 bg-no-repeat bg-bottom"
       style={{
-        backgroundColor: "#0f172a", // base dark-slate tone
-        backgroundImage:
-          "linear-gradient(to top, rgba(15,23,42,1) 30%, rgba(15,23,42,0.7) 60%, rgba(15,23,42,0.5) 100%), url('/footer_bg.jpg')",
+        backgroundImage: `
+      linear-gradient(
+        to bottom,
+        #0f172a 0%,
+        rgba(15, 23, 42, 0.95) 10%,
+        rgba(15, 23, 42, 0.65) 35%,
+        rgba(15, 23, 42, 0.5) 60%,
+        #0f172a 100%
+      ),
+      url('${import.meta.env.BASE_URL}footer_bg.jpg')
+    `,
         backgroundRepeat: "no-repeat",
         backgroundPosition: "bottom center",
-        backgroundSize: "cover", // prevents stretching
+        backgroundSize: "cover",
       }}
     >
       <div className="container mx-auto px-4 sm:px-6">
@@ -23,9 +38,10 @@ export default function Contact() {
 
           <div className="bg-slate-900 border border-slate-700 rounded-2xl p-8 md:p-12">
             <p className="text-lg text-slate-300 text-center mb-12 leading-relaxed">
-              I'm always eager to hear from others and expand my network.
-              Whether you have a project in mind, need consultation, or just
-              want to connect, feel free to reach out!
+              I'm always interested in new opportunities, meaningful projects
+              and connecting with like-minded individuals. Whether you'd like to
+              discuss a role, collaborate on a project or simply connect, feel
+              free to get in touch.
             </p>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-8 mb-10 sm:mb-12">
@@ -70,17 +86,22 @@ export default function Contact() {
                 </div>
               </div>
 
-              {/* Address */}
+              {/* Work Authorisation */}
               <div className="flex flex-col sm:flex-row items-center sm:items-start gap-4 p-4 sm:p-6 bg-slate-800 border border-slate-700 rounded-xl w-full">
                 <div className="bg-orange-900/30 p-3 sm:p-4 rounded-lg">
-                  <MapPin className="text-orange-400" size={28} />
+                  <ShieldCheck className="text-orange-400" size={28} />
                 </div>
+
                 <div className="text-center sm:text-left">
-                  <p className="text-slate-400 text-sm mb-1">Address</p>
-                  <p className="text-white font-semibold">
-                    6 Desert Court, Ormonde Street
+                  <p className="text-slate-400 text-sm mb-1">
+                    Work Authorisation
                   </p>
-                  <p className="text-slate-400 text-sm">Kilkenny R95KD91</p>
+
+                  <p className="text-white font-semibold">Stamp 4 - Ireland</p>
+
+                  <p className="text-slate-400 text-sm mt-1">
+                    No employment permit required
+                  </p>
                 </div>
               </div>
             </div>

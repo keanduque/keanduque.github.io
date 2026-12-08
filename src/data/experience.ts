@@ -7,11 +7,9 @@ export const experiences: Experience[] = [
     period: "Nov 2024 – Present",
     location: "Kilkenny, Ireland",
     highlights: [
-      "Develop and maintain React/Vite applications for telecommunications and utility infrastructure.",
-      "Build reusable components, data tables and operational views using TanStack Query and Table.",
-      "Develop civil works, licence reporting, Gantt scheduling, cost tracking and SLD features.",
-      "Integrate ArcGIS, Leaflet and GeoServer for mapping, route analysis and historical revision views.",
-      "Work with GIS, backend and operational teams on requirements, sprint planning and user support.",
+      "Develop and maintain internal web applications that help build, design and field teams manage infrastructure data, simplify operational workflows and reduce manual reporting.",
+      "Build reusable React components, interactive maps, data tables, operational dashboards, Gantt schedules, cost tracking tools and automated reporting features.",
+      "Deliver solutions using React.js, Vite, TanStack Query, TanStack Table, REST APIs, ArcGIS, Leaflet and GeoServer, collaborating with cross-functional teams through Agile/Scrum practices.",
     ],
   },
   {
@@ -20,9 +18,9 @@ export const experiences: Experience[] = [
     period: "May 2023 – Oct 2024",
     location: "Segrate, Milan, Italy",
     highlights: [
-      "Developed and maintained responsive client websites and WordPress applications.",
-      "Translated designs into accessible interfaces and resolved cross-browser issues.",
-      "Improved page performance and supported junior developers with customisation work.",
+      "Delivered responsive, content-managed websites for Italian and international clients, including Esprinet, Zeliatech, Egro Coffee and Kairos Partners.",
+      "Developed custom WordPress functionality, translated design requirements into accessible interfaces and resolved performance and cross-browser compatibility issues.",
+      "Worked with HTML5, CSS3, JavaScript, PHP, WordPress, CodeIgniter and Laravel while collaborating with designers, developers and project teams.",
     ],
   },
   {
@@ -31,9 +29,9 @@ export const experiences: Experience[] = [
     period: "May 2021 – Mar 2022",
     location: "Taguig, Philippines",
     highlights: [
-      "Enhanced Infor Ming.le and resolved reported software defects.",
-      "Developed warehouse RF scanning and barcoding workflows using Lawson LPL.",
-      "Worked with architects, UX designers and QA engineers on testing and application improvements.",
+      "Contributed to enterprise software improvements supporting warehouse management and business application workflows.",
+      "Developed RF mobile scanning and barcoding functionality using Lawson LPL, enhanced Infor Ming.le and resolved reported software defects.",
+      "Collaborated with software architects, UX designers and QA engineers through Agile/Scrum practices, testing and application troubleshooting.",
     ],
   },
   {
@@ -42,10 +40,9 @@ export const experiences: Experience[] = [
     period: "Oct 2015 – Apr 2021",
     location: "Makati, Philippines",
     highlights: [
-      "Developed enterprise SuiteCommerce Advanced storefronts using JavaScript and Backbone.js.",
-      "Built custom themes, frontend functionality and SuiteScript ERP customisations.",
-      "Worked with clients and functional consultants from requirements and estimates through deployment.",
-      "Contributed to a pro bono NetSuite integration for a nonprofit organisation.",
+      "Delivered enterprise e-commerce and ERP customisation solutions that supported client-specific business requirements and operational workflows.",
+      "Developed SuiteCommerce Advanced storefronts, custom themes, frontend functionality, SuiteScript 2.0 customisations and third-party integrations.",
+      "Worked with JavaScript, Backbone.js, NetSuite ERP and SuiteScript, collaborating with clients and functional consultants throughout requirements analysis, development, testing and deployment.",
     ],
   },
   {
@@ -54,8 +51,8 @@ export const experiences: Experience[] = [
     period: "Feb 2013 – Apr 2015",
     location: "Philippines",
     highlights: [
-      "Built custom WordPress themes, plugins and responsive websites.",
-      "Supported project estimation and user acceptance testing.",
+      "Developed responsive client websites, custom WordPress themes and plugins using PHP, JavaScript, HTML, CSS and MySQL.",
+      "Collaborated with project teams on requirements, development estimates and user acceptance testing.",
     ],
   },
   {
@@ -64,7 +61,7 @@ export const experiences: Experience[] = [
     period: "Apr 2012 – Dec 2012",
     location: "Philippines",
     highlights: [
-      "Developed client websites using TYPO3, WordPress, PHP and MySQL.",
+      "Developed and maintained client websites using PHP, TYPO3, WordPress, JavaScript and MySQL.",
     ],
   },
   {
@@ -73,7 +70,8 @@ export const experiences: Experience[] = [
     period: "Apr 2010 – Apr 2012",
     location: "Philippines",
     highlights: [
-      "Developed PHP, CodeIgniter and WordPress websites, integrated third-party tools and supported user training.",
+      "Developed business websites and web applications using PHP, CodeIgniter, WordPress, JavaScript and MySQL.",
+      "Integrated third-party functionality and provided website support and user training.",
     ],
   },
   {
@@ -82,7 +80,7 @@ export const experiences: Experience[] = [
     period: "May 2009 – Mar 2010",
     location: "Philippines",
     highlights: [
-      "Localised web assets and developed layouts for e-learning platforms.",
+      "Localised digital content, developed web layouts and prepared multimedia assets for e-learning platforms.",
     ],
   },
 ];

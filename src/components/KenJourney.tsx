@@ -8,7 +8,7 @@ import "./KenJourney.css";
 
 const base = `${import.meta.env.BASE_URL}animations/ken/`;
 
-const countries = ["Japan", "Italy", "Ireland"];
+const countries = ["Philippines", "Japan", "Italy", "Ireland"];
 const trees = [18, 82];
 
 const CLOUDS = [
@@ -236,7 +236,7 @@ export default function KenJourney() {
       ref={section}
       className="kj-section"
       style={{ overflowAnchor: "none" }}
-      aria-label="Ken's journey through Japan, Italy and Ireland"
+      aria-label="Ken's journey through the Philippines, Japan, Italy and Ireland"
     >
       <div
         ref={sticky}
@@ -253,7 +253,7 @@ export default function KenJourney() {
           ======================================== */}
 
           <div ref={world} className="kj-world">
-            {countries.map((country, index) => (
+            {countries.map((country) => (
               <div key={country} className="kj-country">
                 {/* Country background */}
 
@@ -275,7 +275,7 @@ export default function KenJourney() {
                   >
                     <img
                       className="kj-tree"
-                      src={`${base}${index === 0 ? "sakura" : "tree"}.svg`}
+                      src={`${base}${country === "Japan" ? "sakura" : "tree"}.svg`}
                       alt=""
                       draggable={false}
                     />
@@ -283,7 +283,7 @@ export default function KenJourney() {
                     {Array.from({ length: CONFIG.petalsPerTree }, (_, j) => (
                       <i
                         key={j}
-                        className={`kj-petal ${index !== 0 ? "kj-leaf" : ""}`}
+                        className={`kj-petal ${country !== "Japan" ? "kj-leaf" : ""}`}
                         style={{
                           left: `${22 + ((j * 13) % 58)}%`,
                           top: `${12 + ((j * 7) % 29)}%`,
@@ -351,9 +351,7 @@ export default function KenJourney() {
 
           {/* Scroll instruction */}
 
-          <div className="kj-hint">
-            Scroll to explore · Japan → Italy → Ireland
-          </div>
+          <div className="kj-hint">Scroll to explore · PH → JP → IT → IE</div>
         </div>
 
         {/* ==========================================

@@ -302,7 +302,7 @@
 .kj-narration {
   flex: 0 0 210px;
   box-sizing: border-box;
-  overflow-y: auto;
+  overflow: visible;
   overflow-anchor: none;
   padding: 24px clamp(20px, 8vw, 120px);
   background: var(--kj-background);
@@ -323,17 +323,18 @@
 }
 
 .kj-narration h3 {
-  margin: 8px 0;
+  margin: 6px 0 10px;
   color: #f8fafc;
-  font-size: clamp(20px, 2vw, 30px);
+  font-size: clamp(20px, 2vw, 28px);
   font-weight: 700;
 }
 
 .kj-narration p {
-  max-width: 850px;
+  max-width: 1000px;
+  margin: 0;
   color: #cbd5e1;
-  font-size: clamp(14px, 1.2vw, 17px);
-  line-height: 1.7;
+  font-size: clamp(14px, 1.2vw, 16px);
+  line-height: 1.6;
 }
 
 @keyframes kj-narration-in {
@@ -354,7 +355,7 @@
   display: flex;
   gap: 6px;
   max-width: 1000px;
-  margin: 20px auto 0;
+  margin: 16px auto 0;
 }
 
 .kj-progress > div {
@@ -409,8 +410,13 @@
   }
 
   .kj-narration {
-    flex-basis: 240px;
+    flex-basis: 300px;
     padding: 16px 20px;
+  }
+
+  .kj-narration h3 {
+    font-size: 20px;
+    margin: 6px 0 8px;
   }
 
   .kj-narration p {
@@ -420,6 +426,17 @@
 
   .kj-progress {
     margin-top: 14px;
+  }
+}
+
+@media (max-width: 380px) {
+  .kj-narration {
+    flex-basis: 340px;
+    padding: 14px 16px;
+  }
+
+  .kj-narration p {
+    font-size: 13px;
   }
 }
 

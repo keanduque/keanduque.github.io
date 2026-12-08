@@ -11,6 +11,10 @@
   }
 }
 
+section[id] {
+  scroll-margin-top: 80px;
+}
+
 @layer utilities {
   .animate-fade-in {
     animation: fadeIn 1s ease-out;
