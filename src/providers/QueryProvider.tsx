@@ -5,20 +5,19 @@ import type { ReactNode } from "react";
 const queryClient = new QueryClient({
   defaultOptions: {
     queries: {
-      staleTime: 5 * 60 * 1000,
+      staleTime: 60 * 1000,
       gcTime: 30 * 60 * 1000,
+
       retry: 1,
-      refetchOnWindowFocus: false,
+
+      refetchOnMount: true,
+      refetchOnWindowFocus: true,
       refetchOnReconnect: true,
     },
   },
 });
 
-interface QueryProviderProps {
-  children: ReactNode;
-}
-
-export default function QueryProvider({ children }: QueryProviderProps) {
+export default function QueryProvider({ children }: { children: ReactNode }) {
   return (
     <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>
   );
