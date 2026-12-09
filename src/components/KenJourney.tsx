@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { journeyData } from "../data/journeyData";
+import { useJourney } from "../hooks/usePortfolio";
 import "./KenJourney.css";
 
 /* ==================================================
@@ -40,6 +40,8 @@ export default function KenJourney() {
   const ken = useRef<HTMLDivElement>(null);
 
   const [activeCountry, setActiveCountry] = useState(0);
+
+  const { journey: journeyData } = useJourney();
 
   const narration = journeyData[activeCountry];
 

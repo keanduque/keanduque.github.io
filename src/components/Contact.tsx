@@ -1,13 +1,18 @@
-import {
-  Github,
-  Linkedin,
-  Mail,
-  MapPin,
-  Phone,
-  ShieldCheck,
-} from "lucide-react";
+import { Mail, MapPin, Phone, ShieldCheck } from "lucide-react";
+import { FaGithub, FaLinkedinIn } from "react-icons/fa";
+
+import { useContact } from "../hooks/usePortfolio";
 
 export default function Contact() {
+  const { contact } = useContact();
+
+  const email = contact?.email ?? "kean_duque@yahoo.com";
+  const location = contact?.location ?? "Kilkenny, Ireland";
+  const github = contact?.github ?? "https://github.com/keanduque";
+  const linkedin =
+    contact?.linkedin ?? "https://www.linkedin.com/in/keanduque/";
+  const phone = contact?.phone ?? "+353 874312303";
+
   return (
     <section
       id="contact"
@@ -32,22 +37,19 @@ export default function Contact() {
       <div className="container mx-auto px-4 sm:px-6">
         <div className="max-w-4xl mx-auto">
           <h2 className="text-4xl md:text-5xl font-bold text-white mb-4 text-center">
-            Get In Touch
+            {contact?.title ?? "Contact Me"}
           </h2>
           <div className="h-1 w-24 bg-gradient-to-r from-orange-400 to-cyan-400 mx-auto rounded-full mb-12" />
 
           <div className="bg-slate-900 border border-slate-700 rounded-2xl p-8 md:p-12">
             <p className="text-lg text-slate-300 text-center mb-12 leading-relaxed">
-              I'm always interested in new opportunities, meaningful projects
-              and connecting with like-minded individuals. Whether you'd like to
-              discuss a role, collaborate on a project or simply connect, feel
-              free to get in touch.
+              {contact?.description ?? "Get in touch with me!"}
             </p>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-8 mb-10 sm:mb-12">
               {/* Email */}
               <a
-                href="mailto:kean_duque@yahoo.com"
+                href={`mailto:${email}`}
                 className="flex flex-col sm:flex-row items-center sm:items-start gap-4 p-4 sm:p-6 bg-slate-800 border border-slate-700 rounded-xl hover:border-orange-400 transition-all hover:scale-[1.02] group w-full"
               >
                 <div className="bg-orange-900/30 p-3 sm:p-4 rounded-lg group-hover:bg-orange-900/50 transition-colors">
@@ -56,7 +58,7 @@ export default function Contact() {
                 <div className="text-center sm:text-left">
                   <p className="text-slate-400 text-sm mb-1">Email</p>
                   <p className="text-white font-semibold break-words">
-                    kean_duque@yahoo.com
+                    {email}
                   </p>
                 </div>
               </a>
@@ -71,7 +73,7 @@ export default function Contact() {
                 </div>
                 <div className="text-center sm:text-left">
                   <p className="text-slate-400 text-sm mb-1">Phone</p>
-                  <p className="text-white font-semibold">(+353) 874312303</p>
+                  <p className="text-white font-semibold">{phone}</p>
                 </div>
               </a>
 
@@ -82,7 +84,7 @@ export default function Contact() {
                 </div>
                 <div className="text-center sm:text-left">
                   <p className="text-slate-400 text-sm mb-1">Location</p>
-                  <p className="text-white font-semibold">Kilkenny, Ireland</p>
+                  <p className="text-white font-semibold">{location}</p>
                 </div>
               </div>
 
@@ -113,23 +115,23 @@ export default function Contact() {
               </p>
               <div className="flex justify-center space-x-6 mb-12">
                 <a
-                  href="https://github.com/keanduque"
+                  href={github}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="p-3 rounded-full bg-slate-800 text-orange-400 hover:bg-orange-400 hover:text-slate-950 transition-all duration-300 hover:scale-110 drop-shadow-[0_0_10px_orange]"
                 >
-                  <Github size={24} />
+                  <FaGithub size={24} />
                 </a>
                 <a
-                  href="https://www.linkedin.com/in/keanduque/"
+                  href={linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="p-3 rounded-full bg-slate-800 text-orange-400 hover:bg-orange-400 hover:text-slate-950 transition-all duration-300 hover:scale-110 drop-shadow-[0_0_10px_orange]"
                 >
-                  <Linkedin size={24} />
+                  <FaLinkedinIn size={24} />
                 </a>
                 <a
-                  href="mailto:kean_duque@yahoo.com"
+                  href={`mailto:${email}`}
                   className="p-3 rounded-full bg-slate-800 text-orange-400 hover:bg-orange-400 hover:text-slate-950 transition-all duration-300 hover:scale-110 drop-shadow-[0_0_10px_orange]"
                 >
                   <Mail size={24} />

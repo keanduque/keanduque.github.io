@@ -1,4 +1,3 @@
-import { skillCategories } from "../data/skills";
 import {
   Code2,
   Layers,
@@ -21,7 +20,12 @@ const icons = [
   GitBranch,
   Users,
 ];
+
+import { useSkills } from "../hooks/usePortfolio";
+
 export default function Skills() {
+  const { skills: skillCategories } = useSkills();
+
   return (
     <section id="skills" className="py-20 bg-slate-900">
       <div className="container mx-auto px-6 max-w-6xl">

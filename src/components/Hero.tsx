@@ -1,7 +1,19 @@
-import { ChevronsDown, Github, Linkedin, Mail } from "lucide-react";
+import { ChevronsDown, Mail } from "lucide-react";
+import { FaGithub, FaLinkedinIn } from "react-icons/fa";
 import HeroBackground from "./HeroBackground";
+import { useHero, useContact } from "../hooks/usePortfolio";
+import DOMPurify from "dompurify";
 
 export default function Hero() {
+  const { hero } = useHero();
+  const { contact } = useContact();
+
+  const firstName = hero?.firstName || "Kean";
+  const lastName = hero?.lastName || "Duque";
+  const heroIntro =
+    hero?.intro ||
+    `Imagine.<span class="text-orange-400">Build.</span><span class="text-emerald-400">Innovate</span>`;
+
   const scrollToSection = (sectionId: string) => {
     const reducedMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)",
@@ -25,10 +37,15 @@ export default function Hero() {
         <div className="max-w-4xl mx-auto">
           {/* Creative tagline */}
           <div className="mb-6 animate-fade-in">
-            <p className="text-xl sm:text-2xl md:text-3xl font-semibold tracking-wider text-white">
-              Think. <span className="text-orange-400">Code.</span>{" "}
-              <span className="text-emerald-400">Create.</span>
-            </p>
+            <p
+              className="text-xl sm:text-2xl md:text-3xl font-semibold tracking-wider text-white"
+              dangerouslySetInnerHTML={{
+                __html: DOMPurify.sanitize(heroIntro, {
+                  ALLOWED_TAGS: ["span", "strong", "em", "br"],
+                  ALLOWED_ATTR: ["class"],
+                }),
+              }}
+            />
           </div>
 
           {/* Name */}
@@ -36,13 +53,14 @@ export default function Hero() {
             <h1 className="text-5xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-white mb-6 ">
               <span className="text-emerald-400">
                 <span className="text-orange-400 drop-shadow-[0_0_12px_orange]">
-                  K
+                  {firstName.charAt(0)}
                 </span>
-                ean
+                {firstName.slice(1)}
+
                 <span className="text-orange-400 drop-shadow-[0_0_12px_orange]">
-                  D
+                  {lastName.charAt(0)}
                 </span>
-                uque
+                {lastName.slice(1)}
               </span>
             </h1>
 
@@ -51,40 +69,41 @@ export default function Hero() {
 
           {/* Professional title */}
           <p className="text-xl sm:text-2xl md:text-3xl text-slate-300 mb-6 animate-slide-up">
-            Frontend Developer <span className="text-orange-400">|</span>{" "}
-            Software Engineer
+            {hero?.role ?? "Web Developer | Fullstack Engineer"}
           </p>
 
           {/* Short introduction */}
           <p className="text-lg md:text-xl text-slate-400 mb-10 max-w-2xl mx-auto leading-relaxed animate-slide-up-delay">
-            Turning ideas into accessible, interactive and meaningful web
-            applications.
+            {hero?.description ??
+              "My Mind Your Mind - Sanity Server-Side Rendering"}
           </p>
 
           {/* Social links */}
           <div className="flex justify-center gap-6 mb-12">
             <a
-              href="https://github.com/keanduque"
+              href={contact?.github ?? "https://github.com/keanduque"}
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Visit my GitHub profile"
               className="p-3 rounded-full bg-slate-800 text-orange-400 hover:bg-orange-400 hover:text-slate-950 transition-all duration-300 hover:scale-110 drop-shadow-[0_0_10px_orange]"
             >
-              <Github size={24} />
+              <FaGithub size={24} />
             </a>
 
             <a
-              href="https://www.linkedin.com/in/keanduque/"
+              href={
+                contact?.linkedin ?? "https://www.linkedin.com/in/keanduque/"
+              }
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Visit my LinkedIn profile"
               className="p-3 rounded-full bg-slate-800 text-orange-400 hover:bg-orange-400 hover:text-slate-950 transition-all duration-300 hover:scale-110 drop-shadow-[0_0_10px_orange]"
             >
-              <Linkedin size={24} />
+              <FaLinkedinIn size={24} />
             </a>
 
             <a
-              href="mailto:kean_duque@yahoo.com"
+              href={`mailto:${contact?.email ?? "kean_duque@yahoo.com"}`}
               aria-label="Send me an email"
               className="p-3 rounded-full bg-slate-800 text-orange-400 hover:bg-orange-400 hover:text-slate-950 transition-all duration-300 hover:scale-110 drop-shadow-[0_0_10px_orange]"
             >
@@ -97,7 +116,7 @@ export default function Hero() {
             onClick={() => scrollToSection("projects")}
             className="inline-flex items-center justify-center px-8 py-4 bg-orange-400 text-slate-950 rounded-full font-semibold hover:bg-orange-500 transition-all duration-300 hover:scale-105"
           >
-            Explore My Work
+            {hero?.buttonText ?? "View My Work"}
           </button>
         </div>
 

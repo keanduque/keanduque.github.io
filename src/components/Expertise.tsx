@@ -6,9 +6,14 @@ import {
   LayoutTemplate,
   Users,
 } from "lucide-react";
-import { expertiseAreas } from "../data/expertise";
+
+import { useExpertise } from "../hooks/usePortfolio";
+
 const icons = [Code, Database, Globe, ShoppingCart, LayoutTemplate, Users];
+
 export default function Expertise() {
+  const { expertise } = useExpertise();
+
   return (
     <section id="expertise" className="py-20 bg-slate-900">
       <div className="container mx-auto px-6 max-w-6xl">
@@ -20,7 +25,7 @@ export default function Expertise() {
           The kinds of projects I work on and the problems I enjoy solving.
         </p>
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {expertiseAreas.map((area, index) => {
+          {expertise.map((area, index) => {
             const Icon = icons[index] ?? Code;
             return (
               <article

@@ -1,6 +1,9 @@
 import { Building2, Calendar } from "lucide-react";
-import { experiences } from "../data/experience";
+
+import { useExperience } from "../hooks/usePortfolio";
+
 export default function Experience() {
+  const { experiences } = useExperience();
   return (
     <section id="experience" className="py-20 bg-slate-900">
       <div className="container mx-auto px-6 max-w-6xl">

@@ -39,13 +39,12 @@ export default function Loader({ onLoadingComplete }: LoaderProps) {
               />
             </div>
           </div>
-          {/* <h1 className="text-3xl font-bold text-white mb-2">Kean Duque</h1> */}
           <img
             src="/keanduque-name.png"
             alt="Keanduque Logo"
             className="h-10 w-auto"
           />
-          <p className="text-slate-400">Welcome to my Profile...</p>
+          <p className="text-slate-400">Welcome to my Website</p>
         </div>
 
         <div className="w-64 h-2 bg-slate-800 rounded-full overflow-hidden border border-slate-700 mx-auto">
